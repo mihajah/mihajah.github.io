@@ -343,7 +343,12 @@
     a{ color:inherit; }
     .job, .skill-group, .job-head, .lang{ break-inside:avoid; page-break-inside:avoid; }
     h2{ break-after:avoid; page-break-after:avoid; }
-    footer.foot{ position:fixed; bottom:5mm; }
+    footer.foot{ position:fixed; bottom:3.5mm; padding-top:2mm; }
+    /* resserrage : la colonne gauche chevauchait le pied de page */
+    .grid{ margin-top:3.4mm; }
+    .job + .job{ margin-top:1.8mm; }
+    .job-head{ margin-bottom:1mm; }
+    ul.bullets li + li{ margin-top:.4mm; }
   }
 </style>
 </head>
