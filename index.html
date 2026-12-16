@@ -239,7 +239,7 @@ h1{
 <main class="card">
 
   <header class="top">
-    <svg class="logo" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter" stroke-linecap="butt" role="img" aria-label="MH"><defs><clipPath id="mh-clip"><rect x="0" y="33" width="100" height="34"/></clipPath></defs><path d="M82.17 23.0A42 42 0 0 1 17.83 77.0"/><path d="M10.53 64.36A42 42 0 0 1 71.0 13.63"/><path clip-path="url(#mh-clip)" d="M27 67V20M27 33L41 53L55 33M55 20V67M55 50H73M73 33V67"/></svg>
+    <svg class="logo" id="logo" viewBox="0 0 100 100" fill="none" stroke="url(#mh-reflet)" stroke-width="3.4" stroke-linejoin="miter" stroke-linecap="butt" role="img" aria-label="MH"><defs><linearGradient id="mh-reflet" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100"><stop offset="0" stop-color="#bdbdbd"/><stop offset=".4" stop-color="#bdbdbd"/><stop offset=".5" stop-color="#ffffff"/><stop offset=".6" stop-color="#bdbdbd"/><stop offset="1" stop-color="#bdbdbd"/><animateTransform attributeName="gradientTransform" type="translate" values="-100 -100;100 100;100 100" keyTimes="0;.24;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1"/></linearGradient><clipPath id="mh-clip"><rect x="0" y="33" width="100" height="34"/></clipPath></defs><path d="M82.17 23.0A42 42 0 0 1 17.83 77.0"/><path d="M10.53 64.36A42 42 0 0 1 71.0 13.63"/><path clip-path="url(#mh-clip)" d="M27 67V20M27 33L41 53L55 33M55 20V67M55 50H73M73 33V67"/></svg>
     <div class="top-r">
       <div class="pill lang" id="seg">
         <button class="on" data-lang="fr">FR</button>
@@ -307,6 +307,8 @@ h1{
 </div>
 
 <script>
+// logo : reflet coupe si l'utilisateur limite les animations
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('logo').pauseAnimations();
 // pastille : ouverture / fermeture au tap (mobile), fermeture au tap ailleurs
 const avail = document.getElementById('avail');
 avail.addEventListener('click', e => { e.stopPropagation(); avail.classList.toggle('open'); });
