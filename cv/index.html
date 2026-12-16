@@ -8,35 +8,42 @@
 <title>Mihaja Herinjaka Rasolo — Architecte logiciel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#faf7f2;
-    --paper-deep:#f2ede4;
-    --ink:#191614;
-    --ink-soft:#4a443e;
-    --ink-faint:#8a8178;
-    --rule:#ddd5c8;
-    --accent:#9c3d1f;
-    --accent-wash:#f0e3da;
+    /* monochrome neutre, comme le site : aucune couleur d'accent */
+    --paper:#ffffff;
+    --paper-deep:#f3f3f3;
+    --ink:#111111;
+    --ink-soft:#3f3f3f;
+    --ink-faint:#7a7a7a;
+    --rule:#dedede;
+    --band:#000000;
+    --sable:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='1.5' diffuseConstant='1'%3E%3CfeDistantLight azimuth='225' elevation='55'/%3E%3C/feDiffuseLighting%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2' intercept='-1.44'/%3E%3CfeFuncG type='linear' slope='2' intercept='-1.44'/%3E%3CfeFuncB type='linear' slope='2' intercept='-1.44'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
 
-    --serif:"Newsreader", "Iowan Old Style", Georgia, serif;
-    --sans:"IBM Plex Sans", "Helvetica Neue", Helvetica, sans-serif;
-    --mono:"IBM Plex Mono", "SF Mono", Menlo, monospace;
+    --sans:"General Sans", "Helvetica Neue", Helvetica, sans-serif;
+    --mono:"JetBrains Mono", "SF Mono", Menlo, monospace;
   }
 
   *{box-sizing:border-box;margin:0;padding:0}
 
   html{ -webkit-text-size-adjust:100%; }
 
+  html{ background:#ffffff; }
   body{
-    background:#e7e1d6;
     font-family:var(--sans);
     color:var(--ink);
     font-size:10.2pt;
     line-height:1.5;
     -webkit-font-smoothing:antialiased;
     padding:32px 16px;
+  }
+  /* fond d'ecran : le motif du site (ecran seulement) */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.35;
+    background-image:url("../motif.svg"); background-size:560px 560px;
   }
 
   .sheet{
@@ -46,57 +53,66 @@
     background:var(--paper);
     padding:9mm 14mm 16mm; /* bas : place réservée au pied de page */
     position:relative;
-    box-shadow:0 18px 50px -20px rgba(25,22,20,.45), 0 2px 6px rgba(25,22,20,.08);
-    /* subtle paper grain */
-    background-image:
-      radial-gradient(circle at 12% 8%, rgba(156,61,31,.045), transparent 42%),
-      radial-gradient(circle at 88% 96%, rgba(25,22,20,.04), transparent 46%);
+    box-shadow:0 1px 1px rgba(0,0,0,.08), 0 6px 12px rgba(0,0,0,.08), 0 28px 56px rgba(0,0,0,.14);
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
   }
 
   /* ── Header ───────────────────────────────────────── */
   .masthead{
+    position:relative; isolation:isolate; overflow:hidden;
     display:grid;
-    grid-template-columns:1fr auto;
+    grid-template-columns:auto 1fr auto;
+    grid-template-areas:"logo name contact" "logo role role";
     align-items:end;
-    gap:12mm;
-    padding-bottom:3.5mm;
-    border-bottom:2.5px solid var(--ink);
+    gap:2.4mm 6mm;
+    margin:-9mm -14mm 0;
+    padding:7mm 14mm 6mm;
+    background:var(--band);
+    color:#f2f2f2;
   }
+  .masthead::before{
+    content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:var(--sable); background-size:300px 300px; opacity:.2;
+  }
+  .logo{ grid-area:logo; align-self:center; display:block; width:15mm; height:15mm; color:#bdbdbd; }
+  .masthead .who{ display:contents; }
+  .name{ grid-area:name; }
+  .role{ grid-area:role; }
+  .contact{ grid-area:contact; }
 
   .name{
-    font-family:var(--serif);
-    font-weight:400;
-    font-size:22.5pt;
-    line-height:.94;
+    font-weight:600;
+    font-size:21pt;
+    line-height:1;
     letter-spacing:-.02em;
+    color:#f2f2f2;
   }
-  .name .sur{ display:block; font-weight:400; text-transform:uppercase; letter-spacing:.06em; font-size:.82em; color:var(--accent); }
+  .name .sur{ display:block; }
 
   .role{
-    margin-top:2.6mm;
     font-family:var(--mono);
-    font-size:7.8pt;
+    font-size:7.4pt;
     letter-spacing:.09em;
     text-transform:uppercase;
-    color:var(--ink-soft);
+    color:#a3a3a3;
     white-space:nowrap;
   }
-  .role b{ color:var(--ink); font-weight:500; }
+  .role b{ color:#f2f2f2; font-weight:500; }
 
   .contact{
     text-align:right;
     font-size:8.8pt;
     line-height:1.65;
-    color:var(--ink-soft);
+    color:#d6d6d6;
     white-space:nowrap;
   }
-  .contact a{ color:var(--ink-soft); text-decoration:none; border-bottom:1px solid var(--rule); }
+  .contact a{ color:#f2f2f2; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.25); }
   .contact .lbl{
     font-family:var(--mono);
     font-size:6.8pt;
     letter-spacing:.14em;
     text-transform:uppercase;
-    color:var(--ink-faint);
+    color:#8a8a8a;
     margin-right:6px;
   }
 
@@ -113,7 +129,7 @@
     border-bottom:1px solid var(--rule);
     padding-bottom:1.8mm;
   }
-  .tenure span b{ color:var(--accent); font-weight:500; }
+  .tenure span b{ color:var(--ink); font-weight:700; }
 
   /* ── Body grid ────────────────────────────────────── */
   .grid{
@@ -130,7 +146,7 @@
     font-weight:500;
     letter-spacing:.18em;
     text-transform:uppercase;
-    color:var(--accent);
+    color:var(--ink);
     margin-bottom:2.6mm;
     display:flex;
     align-items:center;
@@ -142,24 +158,16 @@
 
   /* ── Profil ───────────────────────────────────────── */
   .profil p{
-    font-family:var(--serif);
-    font-size:9.1pt;
+    font-size:9pt;
     line-height:1.3;
     color:var(--ink-soft);
   }
   .profil p + p{ margin-top:1.5mm; }
-  .profil strong{ color:var(--ink); font-weight:500; }
+  .profil strong{ color:var(--ink); font-weight:600; }
   .profil .lede{
-    font-size:9.9pt;
+    font-size:9.6pt;
+    font-weight:500;
     color:var(--ink);
-  }
-  .profil .lede::first-letter{
-    font-size:22pt;
-    line-height:.78;
-    float:left;
-    padding:2px 6px 0 0;
-    color:var(--accent);
-    font-weight:400;
   }
 
   /* ── Expérience ───────────────────────────────────── */
@@ -169,7 +177,7 @@
     content:"";
     position:absolute; left:0; top:1.9mm;
     width:5px; height:5px;
-    background:var(--accent);
+    background:var(--ink);
     transform:rotate(45deg);
   }
   .job::after{
@@ -182,24 +190,23 @@
   .job-head{ display:flex; justify-content:space-between; align-items:baseline; gap:5mm; }
   .job-title{ flex:1 1 auto; }
   .job-title{
-    font-family:var(--serif);
-    font-size:11.2pt;
-    font-weight:500;
+    font-size:10.8pt;
+    font-weight:600;
     line-height:1.2;
     letter-spacing:-.01em;
   }
   .job-title em{
     font-family:var(--sans);
     font-style:normal;
-    font-weight:600;
+    font-weight:500;
     font-size:8.9pt;
     letter-spacing:.01em;
-    color:var(--accent);
+    color:var(--ink-faint);
   }
   .job-date{
     font-family:var(--mono);
-    font-size:7.4pt;
-    letter-spacing:.06em;
+    font-size:7.2pt;
+    letter-spacing:.04em;
     color:var(--ink-faint);
     white-space:nowrap;
     text-align:right;
@@ -232,8 +239,8 @@
   .stack{
     margin-top:1.1mm;
     font-family:var(--mono);
-    font-size:7.3pt;
-    letter-spacing:.02em;
+    font-size:7pt;
+    letter-spacing:0;
     color:var(--ink-faint);
     line-height:1.6;
   }
@@ -262,17 +269,17 @@
     color:var(--ink-soft);
   }
   .skill-group .hi{
-    color:var(--accent);
-    font-weight:500;
+    color:var(--ink);
+    font-weight:600;
   }
 
   .rail-note{
     margin-top:2mm;
-    background:var(--accent-wash);
-    border-left:2px solid var(--accent);
+    background:var(--paper-deep);
+    border-left:2px solid var(--ink);
     padding:3mm 3.5mm;
   }
-  .rail-note h3{ color:var(--accent); }
+  .rail-note h3{ color:var(--ink); }
   ul.ai-list{ list-style:none; }
   ul.ai-list li{
     font-size:8.3pt;
@@ -285,7 +292,7 @@
   ul.ai-list li::before{
     content:"";
     position:absolute; left:0; top:.5em;
-    width:1.6mm; height:1px; background:var(--accent);
+    width:1.6mm; height:1px; background:var(--ink);
   }
   ul.ai-list b{ color:var(--ink); font-weight:600; }
   .rail-note p{ color:var(--ink-soft); }
@@ -296,15 +303,15 @@
     align-items:baseline;
     font-size:9pt;
     padding:1.6mm 0;
-    border-bottom:1px dotted var(--rule);
+    border-bottom:1px solid var(--rule);
   }
   .lang:last-child{ border-bottom:none; }
-  .lang b{ font-weight:500; }
+  .lang b{ font-weight:600; }
   .lang span{ font-family:var(--mono); font-size:7.2pt; color:var(--ink-faint); letter-spacing:.05em; text-transform:uppercase; }
 
   .placeholder{
-    color:var(--accent);
-    background:var(--accent-wash);
+    color:var(--ink);
+    background:var(--paper-deep);
     padding:0 3px;
     font-family:var(--mono);
     font-size:7.4pt;
@@ -327,7 +334,9 @@
   @media screen and (max-width:800px){
     body{ padding:12px 0; }
     .sheet{ width:100%; min-height:0; padding:22px 20px; }
-    .masthead{ grid-template-columns:1fr; gap:5mm; }
+    .masthead{ grid-template-columns:1fr; grid-template-areas:"logo" "name" "role" "contact"; gap:4mm; margin:-22px -20px 0; padding:22px 20px; }
+    .logo{ align-self:start; }
+    .role{ white-space:normal; }
     .contact{ text-align:left; white-space:normal; }
     .grid{ grid-template-columns:1fr; gap:7mm; }
     .rail{ border-left:none; border-top:1px solid var(--rule); padding-left:0; margin-left:0; padding-top:6mm; }
@@ -339,7 +348,12 @@
   @page{ size:A4; margin:0; }
   @media print{
     html, body{ background:var(--paper); padding:0; }
+    body::before{ display:none; }
     .sheet{ box-shadow:none; margin:0; width:auto; min-height:295mm; padding:8mm 14mm 6mm; }
+    .masthead{ margin-top:-8mm; padding:6mm 14mm 4.6mm; }
+    /* le grain SVG est pixelise par Chrome dans le PDF : image 4x a la place (noir + grain a 10 %) */
+    .masthead{ background:#000 url("sable-print.jpg") 0 0 / 300px 300px; }
+    .masthead::before{ display:none; }
     a{ color:inherit; }
     .job, .skill-group, .job-head, .lang{ break-inside:avoid; page-break-inside:avoid; }
     h2{ break-after:avoid; page-break-after:avoid; }
@@ -357,7 +371,8 @@
 <main class="sheet">
 
   <header class="masthead">
-    <div>
+    <svg class="logo" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter" stroke-linecap="butt" role="img" aria-label="MH"><defs><clipPath id="mh-clip"><rect x="0" y="33" width="100" height="34"/></clipPath></defs><path d="M82.17 23.0A42 42 0 0 1 17.83 77.0"/><path d="M10.53 64.36A42 42 0 0 1 71.0 13.63"/><path clip-path="url(#mh-clip)" d="M27 67V20M27 33L41 53L55 33M55 20V67M55 50H73M73 33V67"/></svg>
+    <div class="who">
       <h1 class="name">Mihaja Herinjaka<span class="sur">Rasolo</span></h1>
       <p class="role">Architecte logiciel &amp; développeur fullstack &nbsp;·&nbsp; <b>Laravel</b> &nbsp;·&nbsp; <b>Vue.js</b> &nbsp;·&nbsp; <b>IA</b></p>
     </div>
